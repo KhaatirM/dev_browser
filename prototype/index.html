@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dev Browser</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <header class="brand">Dev Browser</header>
+        <section class="workspaces">
+          <h2>Workspaces</h2>
+          <ul id="workspace-list"></ul>
+        </section>
+        <section class="engine-status">
+          <h2>Engine</h2>
+          <p id="engine-state" class="muted">Not connected</p>
+          <button id="btn-start-engine" type="button">Start engine</button>
+        </section>
+      </aside>
+      <main class="content">
+        <nav class="tab-bar">
+          <input
+            id="url-bar"
+            type="url"
+            placeholder="https://localhost:3000"
+            spellcheck="false"
+          />
+          <button id="btn-navigate" type="button">Go</button>
+          <button id="btn-reload" type="button" title="Reload">↻</button>
+        </nav>
+        <section class="panel">
+          <p id="status-line" class="muted">
+            Load a workspace and start the engine to begin.
+          </p>
+          <pre id="cdp-log" class="log"></pre>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

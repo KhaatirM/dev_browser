@@ -1,0 +1,16 @@
+# Chromium checkout (managed outside this repo)
+devbrowser_chromium/
+../devbrowser_chromium/
+
+# UX prototype build artifacts
+prototype/node_modules/
+prototype/target/
+prototype/dist/
+prototype/.tauri/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

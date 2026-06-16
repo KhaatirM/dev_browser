@@ -1,0 +1,22 @@
+# Example Dev Browser workspace
+# Copy and set engine.binary to your Chromium build or stock Chrome for testing.
+
+name: example
+root: C:/projects/example
+
+engine:
+  # Stock Chrome for train/offline CDP testing (swap when fork is built):
+  binary: C:/Program Files/Google/Chrome/Application/chrome.exe
+  # binary: C:/src/devbrowser_chromium/src/out/DevBrowser/chrome.exe
+  remote_debugging_port: 9222
+  user_data_dir: ~/.devbrowser/profiles/example
+  args: []
+
+devtools:
+  open_on_startup: false
+
+network:
+  throttle: none
+
+resource:
+  discard_inactive_tabs_minutes: 30

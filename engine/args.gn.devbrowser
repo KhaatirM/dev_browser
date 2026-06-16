@@ -1,0 +1,47 @@
+# Dev Browser — canonical Chromium GN args (Phase 1)
+# Import: gn gen out/DevBrowser --args='import("//path/to/dev_browser/engine/args.gn.devbrowser")'
+# Or copy to out/DevBrowser/args.gn via apply-config.ps1
+#
+# See docs/engine/STRIP_LIST.md for rationale per flag.
+
+# --- Build type ---
+is_debug = false
+is_component_build = false
+symbol_level = 1
+enable_nacl = false
+
+# Official-build optimizations (disable PGO until we have profiles)
+chrome_pgo_phase = 0
+is_official_build = false
+
+# --- DevTools & CDP (do not disable) ---
+enable_devtools = true
+
+# --- Google / consumer services (Phase 1 strip) ---
+enable_google_now = false
+enable_ukm = false
+enable_rlz = false
+enable_translate = false
+enable_media_router = false
+enable_optimization_hints = false
+use_official_google_api_keys = false
+
+# Safe Browsing off — acceptable for dev tool; document security tradeoff
+safe_browsing_mode = 0
+
+# Extensions off in Phase 1 — re-enable in Phase 2
+enable_extensions = false
+
+# Component updater / Widevine — minimal for dev browser
+enable_widevine = false
+
+# Remoting (Chrome Remote Desktop) — not needed
+enable_remoting = false
+
+# --- Updates (replace with Dev Browser updater later) ---
+enable_updater = false
+
+# --- Optional: faster dev iteration (uncomment for local hacking) ---
+# is_debug = true
+# symbol_level = 2
+# blink_symbol_level = 0
